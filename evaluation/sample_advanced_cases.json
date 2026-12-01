@@ -1,0 +1,25 @@
+{
+  "notice": "仅供跑通工具链的合成 TripDocument 样例；不是 CHI 的正式模型实验", 
+  "cases": [
+    {
+      "id": "demo-time", "groupId": "demo", "strategy": "minimal_change",
+      "before": {"entities": {"activities": {"a": {"startTime": "13:00", "description": "公园参观"}, "b": {"startTime": "16:00", "description": "咖啡休息"}}}, "ui": {"components": {"card-a": {"kind": "ActivityCard"}, "card-b": {"kind": "ActivityCard"}}}},
+      "after": {"entities": {"activities": {"a": {"startTime": "13:20", "description": "公园参观"}, "b": {"startTime": "16:00", "description": "咖啡休息"}}}, "ui": {"components": {"card-a": {"kind": "ActivityCard"}, "card-b": {"kind": "ActivityCard"}}}},
+      "allowedPaths": ["/entities/activities/a/startTime", "/entities/activities/a/description"],
+      "expectedPaths": ["/entities/activities/a/startTime"],
+      "goalChecks": [{"id": "time_changed", "passed": true}],
+      "functionalChecks": [{"id": "valid_clock", "passed": true}],
+      "validationReport": {"schema": true, "locks": true, "invariants": true}
+    },
+    {
+      "id": "demo-description", "groupId": "demo", "strategy": "experience_first",
+      "before": {"entities": {"activities": {"a": {"startTime": "13:00", "description": "公园参观"}, "b": {"startTime": "16:00", "description": "咖啡休息"}}}, "ui": {"components": {"card-a": {"kind": "ActivityCard"}, "card-b": {"kind": "ActivityCard"}}}},
+      "after": {"entities": {"activities": {"a": {"startTime": "13:00", "description": "公园休闲参观，多休息"}, "b": {"startTime": "16:00", "description": "咖啡休息"}}}, "ui": {"components": {"card-a": {"kind": "ActivityCard"}, "card-b": {"kind": "ActivityCard"}}}},
+      "allowedPaths": ["/entities/activities/a/startTime", "/entities/activities/a/description"],
+      "expectedPaths": ["/entities/activities/a/startTime"],
+      "goalChecks": [{"id": "time_changed", "passed": false}],
+      "functionalChecks": [{"id": "valid_clock", "passed": true}],
+      "validationReport": {"schema": true, "locks": true, "invariants": true}
+    }
+  ]
+}
