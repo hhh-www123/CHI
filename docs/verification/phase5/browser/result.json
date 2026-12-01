@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "runId": "ba4c9817-3a68-4225-bcb1-4bfe051e0f33",
+  "tripId": "30f46a7ed96d49a69e9199349dd4862e",
+  "results": [
+    {
+      "name": "User-confirmed requirements add, replace and retire with versioned source links",
+      "passed": true
+    },
+    {
+      "name": "Day map, card annotations and grouped direct/derived differences preserve preview isolation",
+      "passed": true
+    },
+    {
+      "name": "Persisted fidelity metrics, version-specific manual review and exported JSON",
+      "passed": true
+    },
+    {
+      "name": "390px UI and real server restart retain requirement ledger, reviews and itinerary",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "realModel": false,
+  "realMap": false
+}

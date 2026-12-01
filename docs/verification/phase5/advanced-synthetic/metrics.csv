@@ -1,0 +1,3 @@
+﻿id,groupId,strategy,eligible,rank,front,score,stateStability,componentIdentityFit,scopePrecision,scopeRecall,scopeF1,goalCompletion,functionalFit,layoutFit,structuralFit,changeEconomy,editMagnitudeEconomy,unauthorizedDirectCount
+demo-time,demo,minimal_change,True,1,1,0.5,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,1.0,0.5,0.888889,0
+demo-description,demo,experience_first,False,,,,1.0,1.0,0.0,0.0,0.0,0.0,1.0,,1.0,0.5,0.571429,0

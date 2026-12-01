@@ -1,0 +1,8 @@
+.................C:\Users\86137\Documents\Codex\2026-12-01\agentic-ui-genui-github-https-github\work\CHI\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+.........{"event": "candidate_generation", "requestId": "req-7e5762e6dfc24ae19d7add7eff8d4cf8", "generationMs": 185.07, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+...................
+----------------------------------------------------------------------
+Ran 45 tests in 2.590s
+
+OK

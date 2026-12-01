@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "research-readiness-1.0",
+  "generatedAt": "2026-12-01T05:27:10.376279+00:00",
+  "formalExperimentReady": false,
+  "paperReady": false,
+  "assetStatus": {
+    "taskSuite": {
+      "status": "draft",
+      "variants": 24,
+      "compiledHash": "605ab226251899a01d39e774441fd8ea528adcc7abca628af0c8afc6ff9f2892"
+    },
+    "methods": {
+      "status": "draft-unfrozen",
+      "count": 4
+    },
+    "prompts": {
+      "status": "draft",
+      "hash": "856ea4e70e4a837ed6d99ff7fcefb99434f1e2396fc906e51eff3447e35d9eb6"
+    },
+    "models": {
+      "status": "draft",
+      "count": 2,
+      "budgetConfigured": false
+    },
+    "analysis": {
+      "id": "travel-long-horizon-primary-v1",
+      "status": "frozen",
+      "specHash": "ead78afdc2d97938d7fa5abbd0074ecfd6b851972a42ea005235955dc39d8533",
+      "runtimeStatus": "frozen-tested",
+      "runtimeVersions": {
+        "R": "4.6.2",
+        "lme4": "2.1.0",
+        "emmeans": "2.0.4",
+        "jsonlite": "2.0.0",
+        "digest": "0.6.39"
+      },
+      "verifiedRuntimeVersions": {
+        "R": "4.6.2",
+        "lme4": "2.1.0",
+        "emmeans": "2.0.4",
+        "jsonlite": "2.0.0",
+        "digest": "0.6.39"
+      },
+      "preparationScriptHash": "d12b55c4e0a7ae8436d09efa57a36964cfb81ad2e1397366226518a46c55dc8a",
+      "modelScriptHash": "8c00c25244cf88a647c17151dc158d72c64036f90782c1112ead4cc46c148d94",
+      "bootstrapScriptHash": "71a9a7fd6a198c1450853e5e910dff3410d64de3291e46bfe2bb20d47d6427cc",
+      "survivalScriptHash": "e4ac395949a0803e7e9bbab277cd9f62ff2782af08a5b594477309e8feca6107",
+      "retentionScriptHash": "e545c16989779f5cee82ca929343cf87d8c550a02165dee764323d31b442150e",
+      "metricsModuleHash": "76b0e709dc879b0b88c8992cd7d530c93abc2ecdace05e540a00625475fac7a2",
+      "scoringScriptHash": "4ad29eb22caaa45e87b0fa71519023e90785cc562988c929a6b0ad06dbcffb00",
+      "scoringAssemblyHash": "d883f72867059316922ff8410eda38a0e5bae1aa9db1b3cc5cafd72259fb4b95",
+      "annotationPreparationHash": "367d1953798007f80df50078f95b1a6238eec08f037f961907539bd7ae07cf98",
+      "annotationResolutionHash": "37cad192388d33e2d300bb1da53d1334c4c0c88cce558ed65bc2a79d88c1e32e",
+      "annotationSchemaHash": "c688ae2efcf465a1befcdba263cbecdaed7224c174b7186e0fc1c24a2e0309e2",
+      "annotationPacketSchemaHash": "e491d97aa2928df2adb4a59d4eb3fa7df9b6076e1661b785cf7eac0c9633e440",
+      "annotationRubricHash": "381ba7069fb2ee1ebfff0d6c7e5a2e72adf659e5e712618f42987d3785f76378",
+      "rscriptAvailable": false,
+      "runtimeVerification": {
+        "supplied": true,
+        "path": "analysis\\runtime-verification.json",
+        "ready": false,
+        "issues": [
+          "runtime verification analysis-contract hash is stale"
+        ],
+        "verifiedAt": "2026-11-06T01:29:48.333738+00:00",
+        "verifiedVersions": {
+          "R": "4.6.2",
+          "lme4": "2.1.0",
+          "emmeans": "2.0.4",
+          "jsonlite": "2.0.0",
+          "digest": "0.6.39"
+        },
+        "currentRuntime": {
+          "available": false,
+          "matchesVerifiedVersions": false,
+          "versions": null,
+          "error": "Rscript is unavailable"
+        },
+        "note": "Passing evidence is synthetic and only verifies the registered analysis implementation; it is not a formal result."
+      }
+    },
+    "git": {
+      "commit": "9151d98b15dfcd47c87d6a87b69ff39650fe43b2",
+      "dirty": true,
+      "dirtyEntryCount": 13
+    }
+  },
+  "humanEvidence": {
+    "taskReviews": {
+      "path": "research\\task-review-template.csv",
+      "expectedTaskCount": 24,
+      "benchmarkHash": "605ab226251899a01d39e774441fd8ea528adcc7abca628af0c8afc6ff9f2892",
+      "rowCount": 0,
+      "tasksWithTwoIndependentApprovals": 0,
+      "approvedTaskIds": [],
+      "missingTaskIds": [
+        "budget-goal-update-L1",
+        "budget-goal-update-L10",
+        "budget-goal-update-L20",
+        "budget-goal-update-L5",
+        "implicit-indoor-preference-L1",
+        "implicit-indoor-preference-L10",
+        "implicit-indoor-preference-L20",
+        "implicit-indoor-preference-L5",
+        "locked-day-conflict-L1",
+        "locked-day-conflict-L10",
+        "locked-day-conflict-L20",
+        "locked-day-conflict-L5",
+        "restore-before-place-change-L1",
+        "restore-before-place-change-L10",
+        "restore-before-place-change-L20",
+        "restore-before-place-change-L5",
+        "retention-budget-hotel-L1",
+        "retention-budget-hotel-L10",
+        "retention-budget-hotel-L20",
+        "retention-budget-hotel-L5",
+        "self-coherence-budget-L1",
+        "self-coherence-budget-L10",
+        "self-coherence-budget-L20",
+        "self-coherence-budget-L5"
+      ],
+      "unknownTaskIds": [],
+      "invalidRowNumbers": [],
+      "ready": false
+    },
+    "openDecisions": {
+      "decisionCount": 11,
+      "decisions": [
+        {
+          "number": 1,
+          "title": "非编辑行为的统一输出信封",
+          "hasCheckedChoice": true
+        },
+        {
+          "number": 2,
+          "title": "Setup 轮是用户直接控制还是模型任务",
+          "hasCheckedChoice": true
+        },
+        {
+          "number": 3,
+          "title": "自动实验中的候选选择",
+          "hasCheckedChoice": true
+        },
+        {
+          "number": 4,
+          "title": "对话历史与状态输入",
+          "hasCheckedChoice": true
+        },
+        {
+          "number": 5,
+          "title": "A/B 整文档输出的系统身份字段",
+          "hasCheckedChoice": true
+        },
+        {
+          "number": 6,
+          "title": "领域范围",
+          "hasCheckedChoice": true
+        },
+        {
+          "number": 7,
+          "title": "正式模型与预算",
+          "hasCheckedChoice": true
+        },
+        {
+          "number": 8,
+          "title": "“恢复”主要终点属于哪项研究",
+          "hasCheckedChoice": true
+        },
+        {
+          "number": 9,
+          "title": "用户研究主终点与量表",
+          "hasCheckedChoice": true
+        },
+        {
+          "number": 10,
+          "title": "人工语义标注范围",
+          "hasCheckedChoice": true
+        },
+        {
+          "number": 11,
+          "title": "自动实验主终点与混合效应模型",
+          "hasCheckedChoice": true
+        }
+      ],
+      "requiredBeforeFreeze": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "unsignedRequired": [],
+      "ready": true
+    },
+    "literature": {
+      "queryCount": 5,
+      "recordCount": 12,
+      "databasesSearched": [
+        "OpenAlex"
+      ],
+      "missingRegisteredPrimaryDatabases": [
+        "ACL Anthology",
+        "ACM Digital Library",
+        "IEEE Xplore",
+        "arXiv"
+      ],
+      "doubleScreeningLogged": false,
+      "ready": false,
+      "note": "OpenAlex is supplemental discovery and never satisfies the registered primary-database requirement."
+    },
+    "annotationPilot": {
+      "supplied": false,
+      "ready": false,
+      "issues": [
+        "no pilot summary supplied"
+      ]
+    },
+    "ethicsRecord": {
+      "supplied": false,
+      "ready": false,
+      "issues": [
+        "no ethics determination supplied"
+      ]
+    },
+    "userStudyPilot": {
+      "supplied": false,
+      "ready": false,
+      "issues": [
+        "no user-study pilot record supplied"
+      ]
+    },
+    "formalDataset": {
+      "supplied": false,
+      "ready": false,
+      "issues": [
+        "no formal scoring dataset supplied"
+      ]
+    },
+    "primaryAnalysis": {
+      "supplied": false,
+      "ready": false,
+      "issues": [
+        "no mixed-effects result supplied"
+      ]
+    },
+    "userStudyResults": {
+      "supplied": false,
+      "ready": false,
+      "issues": [
+        "no final user-study result summary supplied"
+      ]
+    }
+  },
+  "blockerCount": 32,
+  "blockers": [
+    {
+      "id": "formal-01",
+      "stage": "formal-experiment",
+      "owner": "researcher/freeze",
+      "detail": "task suite is not frozen"
+    },
+    {
+      "id": "formal-02",
+      "stage": "formal-experiment",
+      "owner": "researcher/freeze",
+      "detail": "method contract is not frozen"
+    },
+    {
+      "id": "formal-03",
+      "stage": "formal-experiment",
+      "owner": "engineering/release",
+      "detail": "Git worktree is dirty"
+    },
+    {
+      "id": "formal-04",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "two-model configuration is not frozen"
+    },
+    {
+      "id": "formal-05",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "positive experiment budgetCapUsd is not configured"
+    },
+    {
+      "id": "formal-06",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model primary provider is not configured"
+    },
+    {
+      "id": "formal-07",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model primary model is not configured"
+    },
+    {
+      "id": "formal-08",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model primary versionDate is not configured"
+    },
+    {
+      "id": "formal-09",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model primary dataRetentionNotes is not configured"
+    },
+    {
+      "id": "formal-10",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model primary baseUrl is not configured"
+    },
+    {
+      "id": "formal-11",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model primary inputCostPerMillionUsd is not configured"
+    },
+    {
+      "id": "formal-12",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model primary outputCostPerMillionUsd is not configured"
+    },
+    {
+      "id": "formal-13",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "credential environment variable PRIMARY_LLM_API_KEY is empty"
+    },
+    {
+      "id": "formal-14",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model replication provider is not configured"
+    },
+    {
+      "id": "formal-15",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model replication model is not configured"
+    },
+    {
+      "id": "formal-16",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model replication versionDate is not configured"
+    },
+    {
+      "id": "formal-17",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model replication dataRetentionNotes is not configured"
+    },
+    {
+      "id": "formal-18",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model replication baseUrl is not configured"
+    },
+    {
+      "id": "formal-19",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model replication inputCostPerMillionUsd is not configured"
+    },
+    {
+      "id": "formal-20",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "model replication outputCostPerMillionUsd is not configured"
+    },
+    {
+      "id": "formal-21",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "credential environment variable REPLICATION_LLM_API_KEY is empty"
+    },
+    {
+      "id": "formal-22",
+      "stage": "formal-experiment",
+      "owner": "researcher/configuration",
+      "detail": "the two replication model identities must be distinct"
+    },
+    {
+      "id": "formal-23",
+      "stage": "formal-experiment",
+      "owner": "researcher/freeze",
+      "detail": "prompt bundle is not frozen"
+    },
+    {
+      "id": "human-task-review",
+      "stage": "benchmark-freeze",
+      "owner": "two independent reviewers",
+      "detail": "24 of 24 task conditions still lack two complete independent approvals"
+    },
+    {
+      "id": "runtime-verification",
+      "stage": "analysis-freeze",
+      "owner": "statistics lead",
+      "detail": "mixed-effects runtime evidence is absent, stale or failed its synthetic contract"
+    },
+    {
+      "id": "annotation-pilot",
+      "stage": "annotation-freeze",
+      "owner": "two annotators and adjudicator",
+      "detail": "annotation pilot evidence is absent or fails the registered coverage/agreement contract"
+    },
+    {
+      "id": "literature-search",
+      "stage": "related-work",
+      "owner": "two literature reviewers",
+      "detail": "registered primary-database searches and double-screening evidence are incomplete"
+    },
+    {
+      "id": "ethics-record",
+      "stage": "user-study",
+      "owner": "course/institution and research lead",
+      "detail": "ethics evidence is absent or lacks a valid determination and reviewed consent/data-retention fields"
+    },
+    {
+      "id": "user-study-pilot",
+      "stage": "user-study",
+      "owner": "research team",
+      "detail": "user-study pilot evidence is absent or lacks 6-8 participants and frozen endpoint/scale/sample-size decisions"
+    },
+    {
+      "id": "formal-dataset",
+      "stage": "paper-results",
+      "owner": "formal experiment and annotation pipeline",
+      "detail": "no valid 960-episode formal scoring dataset was supplied"
+    },
+    {
+      "id": "primary-analysis-results",
+      "stage": "paper-results",
+      "owner": "statistics lead",
+      "detail": "no formal two-model mixed-effects result with passing diagnostics was supplied"
+    },
+    {
+      "id": "user-study-results",
+      "stage": "paper-results",
+      "owner": "user-study team",
+      "detail": "no complete deidentified C-D user-study result summary was supplied"
+    }
+  ],
+  "nextActions": [
+    "Complete two independent reviews for all 24 compiled task conditions.",
+    "Freeze two exact model identities, prices, retention policies and an authorized budget; keep credentials only in environment variables.",
+    "Run the blinded annotation pilot and retain agreement/adjudication output.",
+    "Complete registered primary-database search and double screening.",
+    "Obtain ethics determination and run the 6-8 participant user-study pilot before recruitment freeze."
+  ],
+  "notes": [
+    "This audit reports evidence presence; it does not approve human review, ethics, labels or study quality.",
+    "Credentials are checked only for presence by the formal manifest gate and are never written here.",
+    "Mock, fixture and engineering regression outputs cannot satisfy paper-result blockers."
+  ]
+}

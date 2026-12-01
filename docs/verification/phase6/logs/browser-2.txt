@@ -1,0 +1,11 @@
+PASS User-confirmed requirements add, replace and retire with versioned source links
+PASS Day map, card annotations and grouped direct/derived differences preserve preview isolation
+PASS Persisted fidelity metrics, version-specific manual review and exported JSON
+PASS 390px UI and real server restart retain requirement ledger, reviews and itinerary
+PASS Unrelated versioned lock updates retain unsent local-editor draft
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'passed' !== 'failed'
+
+    at checks (C:\Users\86137\Documents\Codex\2026-12-01\agentic-ui-genui-github-https-github\work\CHI\tests\phase6-browser-checks.cjs:109:12)
+    at async C:\Users\86137\Documents\Codex\2026-12-01\agentic-ui-genui-github-https-github\work\CHI\tests\governance-ui.cjs:369:7

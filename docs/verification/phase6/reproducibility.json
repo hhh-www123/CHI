@@ -1,0 +1,11 @@
+{
+  "formalExperiment": false,
+  "summaryEqualAcrossTwoCompleteRuns": true,
+  "all420RoundMetricsEqual": true,
+  "rawSnapshotsEqual": false,
+  "snapshotsEqualAfterRemovingOnlyRequirementIdAndCreatedAt": true,
+  "normalizationScope": "cross-run comparison only; within-round corruption detection uses unmodified snapshots",
+  "finalSourceHashesMatchPackagedCode": true,
+  "taskSHA256": "d0625b6d229842d89657e874839f2ba074c086e221acb45b4c418f09c70d1de9",
+  "note": "Exploratory run preceded additional layout-input validation; final run source hashes bind current Python implementation."
+}

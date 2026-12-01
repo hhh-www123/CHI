@@ -1,0 +1,92 @@
+C:\Users\86137\Documents\Codex\2026-12-01\agentic-ui-genui-github-https-github\work\CHI\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+....................{"event": "candidate_generation", "requestId": "req-45216ac029984af68c88ae89edf0000d", "generationMs": 132.98, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-baed42fa92b74c5fa5cf4561cae84b86", "version": 2, "commitMs": 206.64}
+..{"event": "candidate_generation", "requestId": "req-95746c92eb63419aa5f3f5a2aa409154", "generationMs": 186.73, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-1ad72ad791704b5891a819da6eb54f72", "generationMs": 168.28, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-b39057723c814fc0a2887434480fee9c", "generationMs": 170.12, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-76b3c1ffb979464a96026ebb47fd991a", "generationMs": 172.98, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+..{"event": "candidate_generation", "requestId": "req-0d46d08c6c9f4c07a75a71ff9433cf97", "generationMs": 127.28, "proposed": 3, "accepted": 2, "qualifiedRate": 0.6666666666666666, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-01ab37b8620542c09cbc75541bab4df2", "generationMs": 167.76, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-b746ce00a1d749638aa01ae5462b692b", "generationMs": 187.31, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_generation", "requestId": "req-67f78a7ee92047a593a387673f9ff504", "generationMs": 188.79, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-ff59e8a591f84353b465bb3bdeed8d8f", "generationMs": 286.74, "proposed": 3, "accepted": 1, "qualifiedRate": 0.3333333333333333, "attempts": 2}
+....{"event": "candidate_generation", "requestId": "req-c2c6390f946a427aa090c9bebb169562", "generationMs": 285.56, "proposed": 3, "accepted": 2, "qualifiedRate": 0.6666666666666666, "attempts": 2}
+..{"event": "candidate_generation", "requestId": "req-efb48010bf99424aa3b737604be50676", "generationMs": 160.87, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_generation", "requestId": "req-878c980116e343a3b73c7c7a68d85a91", "generationMs": 177.74, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-b21b8d63478a4c48969d5070e0f6a4e9", "generationMs": 145.91, "proposed": 2, "accepted": 1, "qualifiedRate": 0.5, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-13e2cba665624210b657c17e645bc070", "generationMs": 168.74, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-f13e4dd62c404b97af9b472ac93e0602", "generationMs": 216.47, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-dd978a0d750f4d79abfa2fd415639db3", "generationMs": 106.61, "proposed": 1, "accepted": 1, "qualifiedRate": 1.0, "attempts": 1}
+....{"event": "candidate_generation", "requestId": "req-a79da9a3de9e402e9dfc8652ae8ef0a4", "generationMs": 174.83, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-c3f5caad52b24be88181dbe7ce42aff1", "generationMs": 150.35, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+..{"event": "candidate_generation", "requestId": "req-ea676238565f40459ecd97ec427c5405", "generationMs": 186.79, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-ffd23dbeb0904d2497b59f6308a78145", "generationMs": 209.16, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-284fc408931c4ca1926af8189bf0f302", "version": 4, "commitMs": 239.77}
+.{"event": "candidate_generation", "requestId": "req-4509e56d2b294e2db13d1c6fdb99b0e1", "generationMs": 189.32, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_generation", "requestId": "req-c44def2c5db8496ea1f65c7c410e2ef6", "generationMs": 178.92, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-8c3556c1ddc94f55a969e0c3ada43a87", "generationMs": 181.42, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-8b4c94aea7bd4ab6a562ea2e1c7ccb1f", "generationMs": 390.27, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-744de707f1624d82b769ce10b1d46fa5", "generationMs": 175.68, "proposed": 2, "accepted": 1, "qualifiedRate": 0.5, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-4d11baf67c9243d98a39d51fcbea87cf", "generationMs": 177.61, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+..{"event": "candidate_generation", "requestId": "req-392804af30b84d248c7650c121147333", "generationMs": 224.69, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-791c515046dd46a3825ae9f113dd4e6a", "generationMs": 181.87, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-c4cb3c84d0e2417d9caeb6b1a49d3fa8", "version": 2, "commitMs": 258.02}
+.......................................................................{"event": "candidate_generation", "requestId": "req-9858bc3bc9394a4b8a75d1e8b00bc075", "generationMs": 216.82, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+....{"event": "candidate_generation", "requestId": "req-0e148d04def54f31a355fa5c7b1487a1", "generationMs": 258.91, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-6749961bb64d44f28ed91adaf978ee6c", "version": 2, "commitMs": 245.29}
+...{"event": "candidate_generation", "requestId": "req-b08d1d60931b4326b9eaf30d05f57d2b", "generationMs": 256.21, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-92777ca4d0944b40abfd2cb0556c9069", "version": 3, "commitMs": 492.23}
+..{"event": "candidate_generation", "requestId": "req-22ddd1f25cf548e0bd4d732ac82b555d", "generationMs": 194.69, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-e25d126effdf481aa97e8204f70242dc", "generationMs": 270.94, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-0ad0b9f9831b496183e1c40862cf97ec", "version": 3, "commitMs": 281.6}
+{"event": "candidate_generation", "requestId": "req-c9c674fd49c04c1688312ddcf3249e10", "generationMs": 240.52, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-e48448942b7d43c5841fca3f33dbcc12", "version": 4, "commitMs": 305.51}
+{"event": "candidate_generation", "requestId": "req-b32a767e9e5d4875b5b503cc04afe965", "generationMs": 205.14, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-a54bcbd70b844b4fbb53aacfdcebcb09", "version": 5, "commitMs": 298.29}
+{"event": "candidate_generation", "requestId": "req-d419ecafa7444d099564475bfe22f332", "generationMs": 215.42, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-71c73ea04c5d41dcb622710627b21751", "version": 6, "commitMs": 290.1}
+{"event": "candidate_generation", "requestId": "req-94b1e95afdf34168aefc805ae2cc5e97", "generationMs": 240.93, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-f4f9a7802c164cbcaeebcdf4dab56d46", "version": 7, "commitMs": 331.66}
+{"event": "candidate_generation", "requestId": "req-aedb234a8db64d988afe22758a0db06f", "generationMs": 273.56, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-0cd73d1db0b841118f855bcd6182b2b5", "version": 8, "commitMs": 309.79}
+{"event": "candidate_generation", "requestId": "req-7d95cf5df4f34250a9ffaaa0aefa4160", "generationMs": 273.24, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-180ec8e216814c80b2bd29383e457071", "version": 9, "commitMs": 311.34}
+{"event": "candidate_generation", "requestId": "req-b6581cef24c54e76aa20eb977a31b153", "generationMs": 299.68, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-f90e1b7e70b640ba9758363bca647d19", "version": 10, "commitMs": 399.12}
+{"event": "candidate_generation", "requestId": "req-a3732bb91327485d9f4dfb9b6893d93f", "generationMs": 308.13, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-32e702923dca47e9b97b8c9926ad0b60", "version": 11, "commitMs": 492.24}
+{"event": "candidate_generation", "requestId": "req-24f0c55a55b24440b143598070e4ce1c", "generationMs": 309.76, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-aa6502c2b7f8457494a268a21cd18c7e", "version": 12, "commitMs": 422.34}
+...{"event": "candidate_generation", "requestId": "req-e0120bd7e5824436b29b9abbc0dc100b", "generationMs": 167.88, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-292ecd3d25f54f3981efad0afcf3219a", "version": 2, "commitMs": 224.75}
+............{"event": "candidate_generation", "requestId": "req-bbfe9edee65f44c79515b52309982662", "generationMs": 178.28, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-dc0479cfd500460cbfaa61e2e07ebc44", "version": 2, "commitMs": 212.28}
+.......{"event": "candidate_generation", "requestId": "req-6ce3179ee6654e6a9e52cca28f2865b1", "generationMs": 222.22, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-ea3f47cb655944d4bc6e3b23c90042df", "version": 5, "commitMs": 263.42}
+{"event": "candidate_generation", "requestId": "req-0e05bdeb780847e9b3e966fa9716013a", "generationMs": 273.89, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-5d08b5db9f1a417c974d54ed020d7ccd", "version": 8, "commitMs": 314.31}
+{"event": "candidate_generation", "requestId": "req-ddea78bdc1bf4c33aff1a24066d76896", "generationMs": 289.12, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-94c281df3b0d465b884f34ec919327fb", "version": 10, "commitMs": 379.15}
+{"event": "candidate_generation", "requestId": "req-6b376205d9134467ae60560002a001a0", "generationMs": 320.42, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-b69a3e3522e749328cc7a6a193b5c395", "version": 12, "commitMs": 407.89}
+...F.......................................................................................{"event": "candidate_generation", "requestId": "req-0af896702a2340efa6e15d9b133aaf45", "generationMs": 185.84, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-dd745900c6aa402a9c4a3e8d5ece2ac3", "version": 2, "commitMs": 210.88}
+.{"event": "generation_error", "httpStatus": 422, "runId": "3a8f7ea2557e4525816265ded02cea9f"}
+.{"event": "candidate_generation", "requestId": "req-1e00772e5de14a038d32f9147dc06b18", "generationMs": 217.55, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 2}
+..{"event": "generation_error", "httpStatus": 503, "runId": "b8045875748c48aca5fbf3a39e6d2de9"}
+.{"event": "candidate_generation", "requestId": "req-67a2182743ad4a70b9b6bf8f9b209993", "generationMs": 168.64, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+................WARNING:root:地图查询失败，保留景点并返回待确认的路线状态。
+.........................................................
+======================================================================
+FAIL: test_model_configuration_is_private_persistent_and_normalizes_full_endpoint (test_integrations.IntegrationSettingsTests.test_model_configuration_is_private_persistent_and_normalizes_full_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\86137\Documents\Codex\2026-12-01\agentic-ui-genui-github-https-github\work\CHI\backend\test_integrations.py", line 62, in test_model_configuration_is_private_persistent_and_normalizes_full_endpoint
+    self.assertEqual(stat.S_IMODE(self.path.stat().st_mode), 0o600)
+AssertionError: 438 != 384
+
+----------------------------------------------------------------------
+Ran 328 tests in 121.475s
+
+FAILED (failures=1)

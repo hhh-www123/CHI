@@ -1,0 +1,95 @@
+{
+  "formalExperiment": false,
+  "captures": [
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1100
+      },
+      "beforeVersion": 12,
+      "afterVersion": 13,
+      "metric": {
+        "value": 0,
+        "status": "passed",
+        "source": "browser_DOM_bounding_rects",
+        "evidenceId": "browser:1600/geometry",
+        "methodVersion": "non-target-geometry-v1",
+        "reason": "同条件 CSS 像素矩形差异；不是 CLS，位移不自动等于业务越权",
+        "matched": 2,
+        "missingIds": [],
+        "shiftedIds": [],
+        "maxShiftPx": 0,
+        "tolerancePx": 1,
+        "perComponentShiftPx": {
+          "card-activity-1024e0b39b575fde844100405ba2fdf8": 0,
+          "card-activity-21007991289f54be8cf549cc0f018c38": 0
+        }
+      },
+      "transientPeakPx": 249,
+      "injectedDetection": {
+        "value": 0.006180314431495257,
+        "status": "failed",
+        "source": "browser_DOM_bounding_rects",
+        "evidenceId": "layout",
+        "methodVersion": "non-target-geometry-v1",
+        "reason": "同条件 CSS 像素矩形差异；不是 CLS，位移不自动等于业务越权",
+        "matched": 2,
+        "missingIds": [],
+        "shiftedIds": [
+          "card-activity-21007991289f54be8cf549cc0f018c38"
+        ],
+        "maxShiftPx": 24,
+        "tolerancePx": 1,
+        "perComponentShiftPx": {
+          "card-activity-1024e0b39b575fde844100405ba2fdf8": 0,
+          "card-activity-21007991289f54be8cf549cc0f018c38": 24
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "beforeVersion": 13,
+      "afterVersion": 14,
+      "metric": {
+        "value": 0,
+        "status": "passed",
+        "source": "browser_DOM_bounding_rects",
+        "evidenceId": "browser:390/geometry",
+        "methodVersion": "non-target-geometry-v1",
+        "reason": "同条件 CSS 像素矩形差异；不是 CLS，位移不自动等于业务越权",
+        "matched": 2,
+        "missingIds": [],
+        "shiftedIds": [],
+        "maxShiftPx": 0,
+        "tolerancePx": 1,
+        "perComponentShiftPx": {
+          "card-activity-1024e0b39b575fde844100405ba2fdf8": 0,
+          "card-activity-21007991289f54be8cf549cc0f018c38": 0
+        }
+      },
+      "transientPeakPx": 0,
+      "injectedDetection": {
+        "value": 0.012906688349411412,
+        "status": "failed",
+        "source": "browser_DOM_bounding_rects",
+        "evidenceId": "layout",
+        "methodVersion": "non-target-geometry-v1",
+        "reason": "同条件 CSS 像素矩形差异；不是 CLS，位移不自动等于业务越权",
+        "matched": 2,
+        "missingIds": [],
+        "shiftedIds": [
+          "card-activity-21007991289f54be8cf549cc0f018c38"
+        ],
+        "maxShiftPx": 24,
+        "tolerancePx": 1,
+        "perComponentShiftPx": {
+          "card-activity-1024e0b39b575fde844100405ba2fdf8": 0,
+          "card-activity-21007991289f54be8cf549cc0f018c38": 24
+        }
+      }
+    }
+  ]
+}

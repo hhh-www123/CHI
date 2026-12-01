@@ -1,0 +1,155 @@
+{
+  "formalExperiment": false,
+  "fixtureSHA256": "f52e93783d8ef9e3646188728f096cbb10c7784f549d7129e10bc0ad71a07c46",
+  "initialFixtureEqual": true,
+  "sourceHashesEqual": true,
+  "allRoundMetricsEqual": true,
+  "rawSnapshotsByteEqual": false,
+  "onlyDifferingSnapshotPaths": [
+    "/requirements/0/createdAt",
+    "/requirements/1/createdAt",
+    "/requirements/2/createdAt"
+  ],
+  "snapshotsEqualAfterRemovingListedCreatedAt": true,
+  "runs": [
+    {
+      "rounds": 19,
+      "scopedEdits": 10,
+      "passedRounds": 19,
+      "negativePassed": 10,
+      "negativeTotal": 10
+    },
+    {
+      "rounds": 19,
+      "scopedEdits": 10,
+      "passedRounds": 19,
+      "negativePassed": 10,
+      "negativeTotal": 10
+    }
+  ],
+  "coverage": {
+    "passedKnownHistoryAssertions": 71,
+    "unknownHistoryAssertions": 5,
+    "fraction": 0.9342105263157895
+  },
+  "rankingComparison": [
+    {
+      "dataNature": "real_API_mock_candidates",
+      "legacy": [
+        {
+          "strategy": "minimal_change",
+          "score": 0.8733
+        },
+        {
+          "strategy": "efficiency_first",
+          "score": 0.82
+        },
+        {
+          "strategy": "experience_first",
+          "score": 0.8533
+        }
+      ],
+      "shadow": {
+        "method": "constraint-first-pareto-topsis-v2-shadow",
+        "ranked": [
+          {
+            "id": "p2-a5391b787fe74b3e95e2bb6c5f2623d1",
+            "strategy": "minimal_change",
+            "front": 1,
+            "topsis": 0.571429,
+            "score": 0.778571,
+            "metrics": {
+              "stateStability": 1.0,
+              "componentIdentityFit": 1.0,
+              "scopePrecision": null,
+              "scopeRecall": null,
+              "scopeF1": null,
+              "goalCompletion": null,
+              "functionalFit": null,
+              "layoutFit": null,
+              "structuralFit": 1.0,
+              "changeEconomy": 0.833333,
+              "editMagnitudeEconomy": 0.464286
+            },
+            "rank": 1
+          },
+          {
+            "id": "p2-01f06310669c45adb94d48ddc4533a81",
+            "strategy": "efficiency_first",
+            "front": 1,
+            "topsis": 0.428571,
+            "score": 0.721429,
+            "metrics": {
+              "stateStability": 1.0,
+              "componentIdentityFit": 1.0,
+              "scopePrecision": null,
+              "scopeRecall": null,
+              "scopeF1": null,
+              "goalCompletion": null,
+              "functionalFit": null,
+              "layoutFit": null,
+              "structuralFit": 1.0,
+              "changeEconomy": 0.5,
+              "editMagnitudeEconomy": 0.861111
+            },
+            "rank": 2
+          },
+          {
+            "id": "p2-9d780399912e48889fde4e285128b5ce",
+            "strategy": "experience_first",
+            "front": 2,
+            "topsis": 0.5,
+            "score": 0.25,
+            "metrics": {
+              "stateStability": 1.0,
+              "componentIdentityFit": 1.0,
+              "scopePrecision": null,
+              "scopeRecall": null,
+              "scopeF1": null,
+              "goalCompletion": null,
+              "functionalFit": null,
+              "layoutFit": null,
+              "structuralFit": 1.0,
+              "changeEconomy": 0.333333,
+              "editMagnitudeEconomy": 0.589336
+            },
+            "rank": 3
+          }
+        ],
+        "objectiveKeys": [
+          "changeEconomy",
+          "editMagnitudeEconomy"
+        ],
+        "excludedObjectives": [
+          "goalCompletion",
+          "functionalFit",
+          "scopeF1",
+          "stateStability",
+          "layoutFit",
+          "componentIdentityFit",
+          "structuralFit"
+        ],
+        "excludedReasons": {
+          "goalCompletion": "missing_or_invalid_measurement",
+          "functionalFit": "missing_or_invalid_measurement",
+          "scopeF1": "missing_or_invalid_measurement",
+          "stateStability": "constant",
+          "layoutFit": "missing_or_invalid_measurement",
+          "componentIdentityFit": "constant",
+          "structuralFit": "constant"
+        },
+        "rejected": [],
+        "independentGoalsAvailable": false,
+        "weights": {
+          "changeEconomy": 0.5714285714285714,
+          "editMagnitudeEconomy": 0.4285714285714285
+        },
+        "note": "仅按所有候选均有可信数值且能区分候选的指标排序；缺失维度不插值。"
+      },
+      "legacyScoresPreserved": true
+    }
+  ],
+  "notes": [
+    "No semantic model-quality inference. Timestamp normalization applies only to cross-run comparison, never to within-run unauthorized-change metrics."
+  ]
+}

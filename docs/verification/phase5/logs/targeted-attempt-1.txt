@@ -1,0 +1,33 @@
+C:\Users\86137\Documents\Codex\2026-12-01\agentic-ui-genui-github-https-github\work\CHI\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+...........{"event": "candidate_generation", "requestId": "req-759f547bebbe4186a67d8c1df515e4f1", "generationMs": 134.86, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+....{"event": "candidate_generation", "requestId": "req-37a60c621ce34838878c522617853cf6", "generationMs": 140.65, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-4306d3e2d9de4f4ab03795bbb50d1e9d", "version": 2, "commitMs": 169.49}
+...{"event": "candidate_generation", "requestId": "req-8e3b255b11b94d3bb35d98df3789c022", "generationMs": 125.14, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-2dac0998b0dc486793f1f767c8e1911c", "version": 3, "commitMs": 164.68}
+..{"event": "candidate_generation", "requestId": "req-d7d8fd027b1b466d80879d6432b5fdbc", "generationMs": 119.62, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+.{"event": "candidate_generation", "requestId": "req-57992cd6cd2043b783786c3fa5722e1f", "generationMs": 125.4, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-699fa214884847b8b63c208b1176d216", "version": 3, "commitMs": 161.42}
+{"event": "candidate_generation", "requestId": "req-4c6fdefe3ee344ba89162e0b659b9087", "generationMs": 134.87, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-a731f1ef3c314c42a068eb735dda6ac4", "version": 4, "commitMs": 157.94}
+{"event": "candidate_generation", "requestId": "req-2bad5264b2314484901e69956a7a8557", "generationMs": 143.02, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-c8b1c4cd72414b0facaa6ecdaabba735", "version": 5, "commitMs": 177.84}
+{"event": "candidate_generation", "requestId": "req-e1ea3347f1a947b096550d3a4f77de41", "generationMs": 150.06, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-411caccd96ac4f9fb0bb4dadbb8a39a1", "version": 6, "commitMs": 199.16}
+{"event": "candidate_generation", "requestId": "req-daa35ff7091a4d02b81693894ac171b4", "generationMs": 181.39, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-c8bc6713bbeb49ac829c4a63949d85e7", "version": 7, "commitMs": 211.23}
+{"event": "candidate_generation", "requestId": "req-3a95a351bd6f42969fc6deb1c9a09796", "generationMs": 246.19, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-2af91c98022e44e7bb545c480ee04cf2", "version": 8, "commitMs": 305.9}
+{"event": "candidate_generation", "requestId": "req-e4d8afacadcd426bb44bc3f0ff236d0a", "generationMs": 270.04, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-339d4cd2c6664424ad38e5fa66c8e7bc", "version": 9, "commitMs": 300.32}
+{"event": "candidate_generation", "requestId": "req-b5387b54d6cf4f78b60fdb80c40b8b99", "generationMs": 264.51, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-696dd70bee824de79a62b7a0d43cca25", "version": 10, "commitMs": 293.1}
+{"event": "candidate_generation", "requestId": "req-a4c08575a17f4981ae5a37d2a09f52c6", "generationMs": 559.39, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-adef24fd697b42acbae611046463d36e", "version": 11, "commitMs": 357.94}
+{"event": "candidate_generation", "requestId": "req-ecc5a81a2aae4371ac354b94f38b7c1a", "generationMs": 325.26, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"event": "candidate_commit", "candidateId": "p2-07b0be3a016d43d1a6a8536ebcc07a60", "version": 12, "commitMs": 381.01}
+..
+----------------------------------------------------------------------
+Ran 23 tests in 20.774s
+
+OK

@@ -1,0 +1,9 @@
+PASS User-confirmed requirements add, replace and retire with versioned source links
+PASS Day map, card annotations and grouped direct/derived differences preserve preview isolation
+PASS Persisted fidelity metrics, version-specific manual review and exported JSON
+PASS 390px UI and real server restart retain requirement ledger, reviews and itinerary
+PASS Unrelated versioned lock updates retain unsent local-editor draft
+PASS Same-viewport desktop/mobile non-target geometry measured and injected 24px shift detected
+PASS Read-only preview preserves actual input, focused element and pane scroll
+PASS Imported fixture report locates drift with evidence; invalid/formal claims rejected without state writes
+{"passed":true,"groups":8,"errors":[],"external":[]}

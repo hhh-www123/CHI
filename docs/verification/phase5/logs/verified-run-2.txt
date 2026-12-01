@@ -1,0 +1,4 @@
+C:\Users\86137\Documents\Codex\2026-12-01\agentic-ui-genui-github-https-github\work\CHI\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{"event": "candidate_generation", "requestId": "req-6084f13522444e3fb0aeacd9dd2a6c75", "generationMs": 2480.69, "proposed": 3, "accepted": 3, "qualifiedRate": 1.0, "attempts": 1}
+{"rounds": 19, "scopedEdits": 10, "passedRounds": 19, "negativePassed": 10, "negativeTotal": 10}

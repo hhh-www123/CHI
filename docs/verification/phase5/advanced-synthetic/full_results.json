@@ -1,0 +1,175 @@
+{
+  "formalExperiment": false,
+  "dataNature": "offline_input_requires_independent_validation",
+  "cases": [
+    {
+      "id": "demo-time",
+      "groupId": "demo",
+      "strategy": "minimal_change",
+      "eligible": true,
+      "metrics": {
+        "stateStability": 1.0,
+        "componentIdentityFit": 1.0,
+        "scopePrecision": 1.0,
+        "scopeRecall": 1.0,
+        "scopeF1": 1.0,
+        "goalCompletion": 1.0,
+        "functionalFit": 1.0,
+        "layoutFit": null,
+        "structuralFit": 1.0,
+        "changeEconomy": 0.5,
+        "editMagnitudeEconomy": 0.888889
+      },
+      "counts": {
+        "changedLeafCount": 1,
+        "directChangedCount": 1,
+        "derivedChangedCount": 0,
+        "unauthorizedDirectCount": 0,
+        "protectedLeafCount": 4,
+        "preservedLeafCount": 4
+      },
+      "paths": {
+        "directChanged": [
+          "/entities/activities/a/startTime"
+        ],
+        "unauthorized": [],
+        "derived": []
+      },
+      "layout": {
+        "layoutFit": null,
+        "layoutShift": null,
+        "matched": 0,
+        "missing": null,
+        "evidence": "未提供同一 viewport 的前后 DOM bounding boxes"
+      },
+      "notes": [
+        "goalCompletion/functionalFit/scopeF1 等指标无独立真值时为 null。",
+        "structuralFit 只表示已传入的后端校验通过，不是端到端功能测试。",
+        "stateStability 仅统计结构化 TripDocument 叶子字段，不替代业务快照保真验证。",
+        "layoutFit 仅为可选 DOM 矩形位移代理，不是截图视觉相似度/CLS。",
+        "editMagnitudeEconomy 是时间/文本/地点编辑幅度的规则化差异代理。"
+      ],
+      "ranking": {
+        "rank": 1,
+        "front": 1,
+        "topsis": 0.5,
+        "score": 0.5
+      }
+    },
+    {
+      "id": "demo-description",
+      "groupId": "demo",
+      "strategy": "experience_first",
+      "eligible": false,
+      "metrics": {
+        "stateStability": 1.0,
+        "componentIdentityFit": 1.0,
+        "scopePrecision": 0.0,
+        "scopeRecall": 0.0,
+        "scopeF1": 0.0,
+        "goalCompletion": 0.0,
+        "functionalFit": 1.0,
+        "layoutFit": null,
+        "structuralFit": 1.0,
+        "changeEconomy": 0.5,
+        "editMagnitudeEconomy": 0.571429
+      },
+      "counts": {
+        "changedLeafCount": 1,
+        "directChangedCount": 1,
+        "derivedChangedCount": 0,
+        "unauthorizedDirectCount": 0,
+        "protectedLeafCount": 4,
+        "preservedLeafCount": 4
+      },
+      "paths": {
+        "directChanged": [
+          "/entities/activities/a/description"
+        ],
+        "unauthorized": [],
+        "derived": []
+      },
+      "layout": {
+        "layoutFit": null,
+        "layoutShift": null,
+        "matched": 0,
+        "missing": null,
+        "evidence": "未提供同一 viewport 的前后 DOM bounding boxes"
+      },
+      "notes": [
+        "goalCompletion/functionalFit/scopeF1 等指标无独立真值时为 null。",
+        "structuralFit 只表示已传入的后端校验通过，不是端到端功能测试。",
+        "stateStability 仅统计结构化 TripDocument 叶子字段，不替代业务快照保真验证。",
+        "layoutFit 仅为可选 DOM 矩形位移代理，不是截图视觉相似度/CLS。",
+        "editMagnitudeEconomy 是时间/文本/地点编辑幅度的规则化差异代理。"
+      ],
+      "ranking": null
+    }
+  ],
+  "rankings": {
+    "demo": {
+      "method": "constraint-first-pareto-topsis-v2-shadow",
+      "ranked": [
+        {
+          "id": "demo-time",
+          "strategy": "minimal_change",
+          "front": 1,
+          "topsis": 0.5,
+          "score": 0.5,
+          "metrics": {
+            "stateStability": 1.0,
+            "componentIdentityFit": 1.0,
+            "scopePrecision": 1.0,
+            "scopeRecall": 1.0,
+            "scopeF1": 1.0,
+            "goalCompletion": 1.0,
+            "functionalFit": 1.0,
+            "layoutFit": null,
+            "structuralFit": 1.0,
+            "changeEconomy": 0.5,
+            "editMagnitudeEconomy": 0.888889
+          },
+          "rank": 1
+        }
+      ],
+      "objectiveKeys": [],
+      "excludedObjectives": [
+        "goalCompletion",
+        "functionalFit",
+        "scopeF1",
+        "stateStability",
+        "layoutFit",
+        "componentIdentityFit",
+        "changeEconomy",
+        "editMagnitudeEconomy",
+        "structuralFit"
+      ],
+      "excludedReasons": {
+        "goalCompletion": "constant",
+        "functionalFit": "constant",
+        "scopeF1": "constant",
+        "stateStability": "constant",
+        "layoutFit": "missing_or_invalid_measurement",
+        "componentIdentityFit": "constant",
+        "changeEconomy": "constant",
+        "editMagnitudeEconomy": "constant",
+        "structuralFit": "constant"
+      },
+      "rejected": [
+        {
+          "id": "demo-description",
+          "reason": "upstream_ineligible"
+        }
+      ],
+      "independentGoalsAvailable": true,
+      "weights": {},
+      "note": "仅按所有候选均有可信数值且能区分候选的指标排序；缺失维度不插值。"
+    }
+  },
+  "summary": {
+    "caseCount": 2,
+    "eligibleCount": 1,
+    "unauthorizedCaseCount": 0,
+    "warning": "Sample or mock data are not results of actual user or model experiments"
+  }
+}

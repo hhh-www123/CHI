@@ -102,7 +102,7 @@ export function LocalEditor({ session, mode, selectedId, busy, onSelect, onLock,
   useEffect(() => {
     setValue(selectedActivity?.[field] ?? '');
     setPreview(null);
-  }, [selectedActivity?.id, selectedActivity?.description, selectedActivity?.startTime, selectedActivity?.placeId, field, selectedId, session.version]);
+  }, [selectedActivity?.id, selectedActivity?.[field], field, selectedId]);
 
   const allowed = !!scope?.allowedPaths.length && !scope.locked && !!selectedActivity;
   async function validatePreview() {

@@ -1,0 +1,7 @@
+{
+  "out": "results\\drafts\\advanced-phase5",
+  "caseCount": 2,
+  "eligibleCount": 2,
+  "unauthorizedCaseCount": 0,
+  "warning": "Sample or mock data are not results of actual user or model experiments"
+}

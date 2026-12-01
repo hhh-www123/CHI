@@ -1,0 +1,11 @@
+PASS Valid nonformal evidence parses and unknown function stays null
+PASS Formal claims cannot enter the fixture importer
+PASS Child formal claims rejected
+PASS Passing null measurement rejected
+PASS Mismatched truth and claimed rate rejected
+PASS Unknown function cannot be reported as success
+PASS False coverage rejected
+PASS Duplicate rounds rejected
+PASS Missing metrics rejected
+PASS Exact failure round comes from independent checks
+{"passed":true,"checks":10,"scope":"nonformal evidence import and provenance consistency"}

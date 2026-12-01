@@ -1,0 +1,13 @@
+{
+  "format": "fidelity-mechanism-tasks-v1",
+  "formalExperiment": false,
+  "dataNature": "deterministic_fault_injection_fixture",
+  "lengths": [5, 10, 20],
+  "families": ["description", "schedule", "place"],
+  "trials": 2,
+  "faultRounds": [3, 7, 11, 15, 19],
+  "faultCycle": ["hotel", "locked_day_note", "display", "lock_state", "non_target_description"],
+  "startDate": "2026-12-10",
+  "methods": ["guarded_api_with_oracle_repair", "unprotected_snapshot_replay"],
+  "interpretation": "Paired deliberately faulty proposals test containment and detection, not model performance or the formal A-D protocol. Guarded first-attempt rejection and fixture-oracle repair are reported separately."
+}

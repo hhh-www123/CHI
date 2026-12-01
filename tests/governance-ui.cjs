@@ -286,6 +286,16 @@ async function screenshot(name) {
     const report = await response.json();
     assert.equal(report.summary.unauthorizedPathCount, 0);
     assert.equal(report.summary.stateRetentionRate, 1);
+    assert.equal(report.format, 'travel-fidelity-report-v2');
+    const verified = report.rows.at(-1).verified;
+    assert.equal(verified.metrics.goalCompletionRate.value, null);
+    assert.equal(verified.metrics.functionalRegressionRate.value, null);
+    assert.equal(verified.metrics.layoutNonTargetShift.value, null);
+    assert.ok(verified.unknownGoals.length > 0);
+    assert.ok(verified.verifiedGoals < verified.activeGoals);
+    await page.getByTestId('verified-evidence-detail').locator('summary').click();
+    await page.getByText('缺少独立执行断言；结构校验不代替此指标').first().waitFor();
+    assert.ok(await page.locator('.governance-status.is-unverified').count() > 0);
     await screenshot('03-fidelity.png');
     const reviewedVersion = session.version;
     await mutation('/fidelity/reviews', () =>
@@ -329,6 +339,12 @@ async function screenshot(name) {
     await page
       .getByRole('button', { name: '关闭历史需求', exact: true })
       .click();
+    await page.getByTestId('open-fidelity').click();
+    await page.getByTestId('fidelity-panel').waitFor();
+    await page.getByTestId('fidelity-panel').getByText('状态保留率', { exact: true }).waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await screenshot('06-mobile-fidelity.png');
+    await page.getByRole('button', { name: '关闭保真验证', exact: true }).click();
     const saved = await current();
     await stop();
     await start();
@@ -343,9 +359,14 @@ async function screenshot(name) {
       saved.requirementReviews,
     );
     assert.equal((await current()).version, saved.version);
+    const reopened = await current();
+    for (const key of ['tripState', 'uiSpec', 'controlState', 'routeData', 'persistedConstraints', 'presentationSettings', 'editorMetadata'])
+      assert.deepEqual(reopened[key], saved[key], 'Restart must preserve ' + key);
     record(
       '390px UI and real server restart retain requirement ledger, reviews and itinerary',
     );
+    if (process.env.FIDELITY_PHASE6 === '1')
+      await require('./phase6-browser-checks.cjs')({ page, context, current, mutation, screenshot, record, output, base });
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);
     fs.writeFileSync(

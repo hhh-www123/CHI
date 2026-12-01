@@ -1,0 +1,72 @@
+{
+  "before": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scroll": {
+      "pageX": 0,
+      "pageY": 0,
+      "top": 0,
+      "left": 0
+    },
+    "rects": {
+      "card-activity-21007991289f54be8cf549cc0f018c38": {
+        "x": 34,
+        "y": 853.5,
+        "width": 322,
+        "height": 421.171875
+      },
+      "card-activity-1024e0b39b575fde844100405ba2fdf8": {
+        "x": 34,
+        "y": 1285.671875,
+        "width": 322,
+        "height": 480.15625
+      },
+      "card-activity-8be30eab0c5758f7b032abb56627aba0": {
+        "x": 34,
+        "y": 1776.828125,
+        "width": 322,
+        "height": 421.171875
+      }
+    },
+    "browser": "158.0.8127.38"
+  },
+  "after": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scroll": {
+      "pageX": 0,
+      "pageY": 0,
+      "top": 0,
+      "left": 0
+    },
+    "rects": {
+      "card-activity-21007991289f54be8cf549cc0f018c38": {
+        "x": 34,
+        "y": 853.5,
+        "width": 322,
+        "height": 421.171875
+      },
+      "card-activity-1024e0b39b575fde844100405ba2fdf8": {
+        "x": 34,
+        "y": 1285.671875,
+        "width": 322,
+        "height": 480.15625
+      },
+      "card-activity-8be30eab0c5758f7b032abb56627aba0": {
+        "x": 34,
+        "y": 1776.828125,
+        "width": 322,
+        "height": 421.171875
+      }
+    },
+    "browser": "158.0.8127.38"
+  },
+  "targetIds": [
+    "card-activity-8be30eab0c5758f7b032abb56627aba0"
+  ],
+  "evidenceId": "browser:390/geometry"
+}
