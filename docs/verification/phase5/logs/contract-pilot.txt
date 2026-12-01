@@ -1,0 +1,1 @@
+{"passed": true, "methods": ["A", "B", "C", "D"], "tasks": 6, "episodes": 24, "rounds": 120, "formalExperiment": false, "fixture": true, "output": "..\\validation\\contract-pilot-all-families.json"}

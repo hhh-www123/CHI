@@ -11,6 +11,7 @@ from .editor_api import VersionedEditor
 from .fidelity import compute_fidelity
 from .requirements import active_requirements, component_value
 from .trip_document import component_registry
+from .verified_fidelity import build_evidence, provenance
 
 
 class RequirementBody(VersionedEditor):
@@ -97,25 +98,37 @@ def install_governance_api(app, host):
             previous_by_version = {item['version']: item for item in records}
             rows = []
             for record in records:
+                previous = previous_by_version.get(record.get('parentVersion'))
+                before = {'id': session_id, 'version': previous['version'], **previous['payloadSnapshot']} if previous else None
+                after = {'id': session_id, 'version': record['version'], **record['payloadSnapshot']}
                 evidence = deepcopy(record.get('fidelity'))
-                if evidence is None:
-                    previous = previous_by_version.get(record.get('parentVersion'))
-                    before = {'id': session_id, 'version': previous['version'], **previous['payloadSnapshot']} if previous else None
-                    after = {'id': session_id, 'version': record['version'], **record['payloadSnapshot']}
+                if evidence is None or 'verifiedAuthorization' not in evidence:
                     evidence = compute_fidelity(before, after, record['kind'], record)
                 for goal in evidence['requirements']:
                     goal['review'] = next((review for review in reversed(session.get('requirementReviews', []))
                                            if review['targetVersion'] == record['version'] and review['requirementId'] == goal['id']), None)
+                # Reviews apply to the explicitly reviewed version only.
+                from .verified_fidelity import snapshot_goal_checks
+                reviewed_after = {**after, 'requirementReviews': session.get('requirementReviews', [])}
+                verified = build_evidence(before, after, evidence,
+                                          authorization=evidence.get('verifiedAuthorization'),
+                                          history_checks=snapshot_goal_checks(reviewed_after, f"version:{record['version']}"))
                 rows.append({'version': record['version'], 'baseVersion': record['baseVersion'], 'kind': record['kind'],
                              'summary': record['summary'], 'createdAt': record['createdAt'],
-                             'userRequest': record['userRequest'], 'changedPaths': record['payloadChangedPaths'], **evidence})
+                             'userRequest': record['userRequest'], 'changedPaths': record['payloadChangedPaths'],
+                             **evidence, 'verified': verified,
+                             'replay': {key: deepcopy(record.get(key)) for key in
+                                ('payloadSnapshot', 'parentVersion', 'selectedComponentIds', 'allowedPaths', 'patch', 'pathNamespaces', 'authorization')}})
             scoped = [row for row in rows if row['unauthorizedPaths'] is not None]
             protected = sum(row['protectedLeafCount'] for row in scoped)
             checked = [check for row in rows for check in row['checks']]
-            return {'tripId': session_id, 'currentVersion': session['version'], 'rows': rows,
+            return {'format': 'travel-fidelity-report-v2', **provenance(),
+                    'tripId': session_id, 'currentVersion': session['version'], 'rows': rows,
                     'summary': {'versionCount': len(rows), 'verifiedScopedEdits': len(scoped),
                                 'unauthorizedPathCount': sum(len(row['unauthorizedPaths']) for row in scoped) if scoped else None,
                                 'stateRetentionRate': sum(row['preservedLeafCount'] for row in scoped) / protected if protected else None,
+                                'structuralChecksPassed': sum(check['passed'] for check in checked), 'structuralChecksTotal': len(checked),
+                                # Deprecated aliases for old clients; these are structural, not functional evidence.
                                 'functionalChecksPassed': sum(check['passed'] for check in checked), 'functionalChecksTotal': len(checked)}}
 
     @app.post('/api/sessions/{session_id}/fidelity/reviews')

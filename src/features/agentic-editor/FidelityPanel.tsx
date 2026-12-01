@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../../api';
 import type { Session } from '../../types';
 import type { FidelityReport } from './governanceTypes';
+import { FidelityExperimentView } from './FidelityExperimentView';
 
 const percentage = (value: number | null) =>
   value === null ? '未验证' : `${(value * 100).toFixed(1)}%`;
@@ -26,6 +27,7 @@ export function FidelityPanel({
   const [note, setNote] = useState('');
   const [pending, setPending] = useState(false);
   const [reload, setReload] = useState(0);
+  const [mode, setMode] = useState<'live' | 'experiment'>('live');
   useEffect(() => {
     const controller = new AbortController();
     setError('');
@@ -69,7 +71,7 @@ export function FidelityPanel({
       [
         JSON.stringify(
           {
-            format: 'travel-fidelity-report-v1',
+            format: 'travel-fidelity-report-v2',
             formalExperiment: false,
             ...report,
           },
@@ -92,7 +94,12 @@ export function FidelityPanel({
       data-testid="fidelity-panel"
       aria-label="多轮保真验证"
     >
-      <div className="governance-actions">
+      <div className="governance-actions" role="group" aria-label="验证数据来源">
+        <button className="button secondary" aria-pressed={mode === 'live'} onClick={() => setMode('live')}>当前行程</button>
+        <button className="button secondary" aria-pressed={mode === 'experiment'} data-testid="show-fidelity-experiment" onClick={() => setMode('experiment')}>非正式实验报告</button>
+      </div>
+      <div hidden={mode !== 'experiment'}><FidelityExperimentView /></div>
+      <div className="governance-actions" hidden={mode !== 'live'}>
         <button
           className="button secondary"
           onClick={() => setReload((value) => value + 1)}
@@ -107,13 +114,13 @@ export function FidelityPanel({
           导出验证 JSON
         </button>
       </div>
-      {error && (
+      {mode === 'live' && error && (
         <p role="alert" className="phase2-error">
           {error}
         </p>
       )}
-      {!report && !error && <p role="status">正在读取持久版本与验证证据…</p>}
-      {report && (
+      {mode === 'live' && !report && !error && <p role="status">正在读取持久版本与验证证据…</p>}
+      {mode === 'live' && report && (
         <>
           <div className="fidelity-metrics">
             <article>
@@ -131,10 +138,10 @@ export function FidelityPanel({
               </small>
             </article>
             <article>
-              <span>结构功能检查</span>
+              <span>结构检查</span>
               <strong>
-                {report.summary.functionalChecksPassed}/
-                {report.summary.functionalChecksTotal}
+                {report.summary.structuralChecksPassed}/
+                {report.summary.structuralChecksTotal}
               </strong>
               <small>结构、时序、目录及稳定身份</small>
             </article>
@@ -156,6 +163,10 @@ export function FidelityPanel({
                   <th>操作</th>
                   <th>保留率</th>
                   <th>非目标修改</th>
+                  <th>新目标</th>
+                  <th>历史目标 / 覆盖</th>
+                  <th>功能回归</th>
+                  <th>布局位移</th>
                 </tr>
               </thead>
               <tbody>
@@ -181,6 +192,13 @@ export function FidelityPanel({
                     <td>{item.summary}</td>
                     <td>{percentage(item.stateRetentionRate)}</td>
                     <td>{item.unauthorizedPaths?.length ?? '未验证'}</td>
+                    <td>{percentage(item.verified?.metrics.goalCompletionRate.value ?? null)}</td>
+                    <td>
+                      {percentage(item.verified?.metrics.activeGoalRetentionRate.value ?? null)}
+                      <small className="evidence-coverage">已验证 {item.verified?.verifiedGoals ?? 0}/{item.verified?.activeGoals ?? 0}</small>
+                    </td>
+                    <td>{percentage(item.verified?.metrics.functionalRegressionRate.value ?? null)}</td>
+                    <td>{item.verified?.metrics.layoutNonTargetShift.value ?? '未验证'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -192,6 +210,21 @@ export function FidelityPanel({
                 v{row.version} · {row.summary}
               </h3>
               <p>{row.scopeEvidence}</p>
+              <p className="governance-help">独立指标 {row.verified?.format ?? '旧格式'} · Git {report.gitSHA?.slice(0, 8) ?? '未知'}。功能回归率表示实际执行断言的通过比例；未运行不计成功。</p>
+              {row.verified && (
+                <details data-testid="verified-evidence-detail">
+                  <summary>独立证据、分母与未知原因（未验证 {row.verified.unknownGoals.length} 个目标）</summary>
+                  {Object.entries(row.verified.metrics).map(([name, metric]) => (
+                    <p key={name} className={`evidence-metric evidence-${metric.status}`}>
+                      <strong>{name}</strong> · {metric.status === 'unverified' ? '未验证' : metric.status === 'not_applicable' ? '不适用' : metric.status === 'failed' ? '已验证失败' : '已验证通过'}
+                      {' · '}{metric.value ?? '—'}<br />
+                      来源 {metric.source} · 证据 {metric.evidenceId}<br />
+                      {metric.reason}
+                    </p>
+                  ))}
+                  {!!row.verified.identityChanges.length && <p>组件身份/关系变化：{row.verified.identityChanges.join('、')}</p>}
+                </details>
+              )}
               {row.protectedLeafCount !== null && (
                 <p>
                   受保护字段 {row.protectedLeafCount} 个，保留{' '}
@@ -235,7 +268,7 @@ export function FidelityPanel({
                   <div className="governance-item-heading">
                     <strong>{goal.text}</strong>
                     <span
-                      className={`governance-status ${goal.status === 'failed' || goal.review?.verdict === 'unsatisfied' ? 'is-failed' : ''}`}
+                      className={`governance-status ${goal.status === 'manual' && !goal.review ? 'is-unverified' : goal.status === 'failed' || goal.review?.verdict === 'unsatisfied' ? 'is-failed' : ''}`}
                     >
                       {goal.status === 'manual'
                         ? goal.review
@@ -293,9 +326,11 @@ export function FidelityPanel({
                   查看本版本完整持久差异 · {row.changedPaths.length} 项
                 </summary>
                 <ul className="version-paths">
-                  {row.changedPaths.map((path) => (
-                    <li key={path}>
-                      <code>{path}</code>
+                  {(row.verified?.snapshotDiff ?? row.changedPaths.map(path => ({ path, before: undefined, after: undefined }))).map((change) => (
+                    <li key={change.path}>
+                      <code>{change.path}</code>
+                      <div>{JSON.stringify(change.before) ?? '缺失'} → {JSON.stringify(change.after) ?? '缺失'}</div>
+                      <small>{row.verified?.authorizedDiff.find(d => d.path === change.path)?.classification ?? '授权未验证'}</small>
                     </li>
                   ))}
                 </ul>

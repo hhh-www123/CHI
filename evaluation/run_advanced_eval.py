@@ -49,7 +49,9 @@ def run(payload: dict) -> dict:
             'groupId': case.get('groupId', 'default'),
             'strategy': case.get('strategy'),
             'eligible': not evidence['paths']['unauthorized'] and
-                        evidence['metrics']['structuralFit'] != 0.0 and
+                        evidence['metrics']['structuralFit'] == 1.0 and
+                        all(evidence['metrics'][k] is None or evidence['metrics'][k] == 1
+                            for k in ('goalCompletion', 'functionalFit')) and
                         case.get('eligible', True),
             **evidence,
         })
@@ -61,7 +63,8 @@ def run(payload: dict) -> dict:
     for item in evaluations:
         matching = next((r for r in ranked[item['groupId']]['ranked'] if r['id'] == item['id']), None)
         item['ranking'] = {k: matching[k] for k in ('rank', 'front', 'topsis', 'score')} if matching else None
-    return {'cases': evaluations, 'rankings': ranked, 'summary': {
+    return {'formalExperiment': False, 'dataNature': 'offline_input_requires_independent_validation',
+            'cases': evaluations, 'rankings': ranked, 'summary': {
         'caseCount': len(evaluations),
         'eligibleCount': sum(item['eligible'] for item in evaluations),
         'unauthorizedCaseCount': sum(bool(item['paths']['unauthorized']) for item in evaluations),

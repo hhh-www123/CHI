@@ -11,6 +11,7 @@ from __future__ import annotations
 from math import hypot, isfinite
 from difflib import SequenceMatcher
 from typing import Any, Mapping
+import re
 
 
 def _pointer_escape(value: str) -> str:
@@ -45,6 +46,10 @@ def changed_leaf_paths(before: Any, after: Any) -> list[str]:
 
 def _is_in(path: str, ancestors: set[str]) -> bool:
     return any(path == root or path.startswith(root + '/') for root in ancestors)
+
+
+def _valid_pointer(path):
+    return isinstance(path, str) and path.startswith('/') and not re.search(r'~(?![01])', path)
 
 
 def _ratio(passed: int, total: int) -> float | None:
@@ -154,7 +159,7 @@ def _identity_rate(before: dict, after: dict) -> float | None:
         return None
     # Strict identity means identical registered component IDs and kinds.
     union = set(a) | set(b)
-    correct = sum(cid in a and cid in b and a[cid].get('kind') == b[cid].get('kind')
+    correct = sum(cid in a and cid in b and all(a[cid].get(k) == b[cid].get(k) for k in ('kind', 'entityId', 'parentId'))
                   for cid in union)
     return _ratio(correct, len(union))
 
@@ -176,32 +181,35 @@ def evaluate_fidelity(checked: Mapping[str, Any], *, expected_paths: list[str] |
         raise ValueError('checked.document and checked.draft must be objects')
     scope = checked.get('effectiveScope') or {}
     allowed_paths = set(scope.get('allowedPaths') or [])
-    if any(not isinstance(path, str) or not path.startswith('/') for path in allowed_paths):
+    if any(not _valid_pointer(path) for path in allowed_paths):
         raise ValueError('allowedPaths must be JSON pointer strings')
     actual_paths = set(changed_leaf_paths(before, after))
     declared_paths = set(checked.get('changedPaths') or [])
     # checked.changedPaths may include parent-level structural diffs; the
     # trusted guard is authoritative for direct/derived change classification.
     derived = set(checked.get('derivedChangedPaths') or [])
+    # Server derivatives are exact leaves, never subtree permission grants.
+    if any(not _valid_pointer(p) for p in derived):
+        raise ValueError('derivedChangedPaths must be JSON pointers')
+    derived &= actual_paths
     direct_declared = declared_paths - derived
     # Treat any unexpected actual difference as direct/unauthorized unless
     # the authoritative server identified it as a derived presentation change.
     # This also catches unreported mutations (not just declared paths).
-    direct_actual = {p for p in actual_paths if not _is_in(p, derived)}
+    direct_actual = actual_paths - derived
     direct_actual |= direct_declared
     unauthorized = sorted(p for p in direct_actual if not _is_in(p, allowed_paths))
     left, right = flatten_leaves(before), flatten_leaves(after)
     # Exclude exactly authorized and service-derived fields from preservation
     # accounting: changing a permitted time can legitimately change period.
-    excluded = allowed_paths | derived
     protected = (left.keys() | right.keys())
-    protected = [p for p in protected if not _is_in(p, excluded)]
+    protected = [p for p in protected if not _is_in(p, allowed_paths) and p not in derived]
     preserved = sum(p in left and p in right and _same(left[p], right[p]) for p in protected)
     retained = _ratio(preserved, len(protected))
     measured_identity = _identity_rate(before, after)
     expected = set(expected_paths) if expected_paths is not None else None
     if expected is not None:
-        if any(not isinstance(p, str) or not p.startswith('/') for p in expected):
+        if any(not _valid_pointer(p) for p in expected):
             raise ValueError('expected_paths requires JSON pointers')
         tp = len(expected & direct_actual)
         precision = tp / len(direct_actual) if direct_actual else (1.0 if not expected else 0.0)

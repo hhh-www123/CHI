@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "runId": "fcf150e1-6791-44df-b8fd-064663d41d20",
+  "tripId": "c913cfce930f4525afb820e6b04ce990",
+  "results": [
+    {
+      "name": "User-confirmed requirements add, replace and retire with versioned source links",
+      "passed": true
+    },
+    {
+      "name": "Day map, card annotations and grouped direct/derived differences preserve preview isolation",
+      "passed": true
+    },
+    {
+      "name": "Persisted fidelity metrics, version-specific manual review and exported JSON",
+      "passed": true
+    },
+    {
+      "name": "390px UI and real server restart retain requirement ledger, reviews and itinerary",
+      "passed": true
+    },
+    {
+      "name": "Unrelated versioned lock updates retain unsent local-editor draft",
+      "passed": true
+    },
+    {
+      "name": "Same-viewport desktop/mobile non-target geometry measured and injected 24px shift detected",
+      "passed": true
+    },
+    {
+      "name": "Read-only preview preserves actual input, focused element and pane scroll",
+      "passed": true
+    },
+    {
+      "name": "Imported fixture report locates drift with evidence; invalid/formal claims rejected without state writes",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "realModel": false,
+  "realMap": false
+}

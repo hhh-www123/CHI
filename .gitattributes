@@ -2,3 +2,7 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
 *.bat text eol=crlf
+
+# Reproducible nonformal evidence; keep source review focused by default.
+docs/verification/phase5/** linguist-generated=true
+docs/verification/phase6/** linguist-generated=true

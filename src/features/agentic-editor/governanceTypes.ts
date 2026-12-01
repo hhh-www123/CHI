@@ -47,6 +47,16 @@ export interface RequirementCheck {
   review?: RequirementReview | null;
 }
 export interface FidelityRow {
+  verified?: {
+    format: string;
+    metrics: Record<string, { value: number | null; status: 'passed' | 'failed' | 'unverified' | 'not_applicable'; source: string; evidenceId: string; reason: string; coverage?: number | null }>;
+    activeGoals: number;
+    verifiedGoals: number;
+    unknownGoals: string[];
+    snapshotDiff: { path: string; before: unknown; after: unknown; beforeExists: boolean; afterExists: boolean }[];
+    authorizedDiff: { path: string; classification: string; basis: string }[];
+    identityChanges: string[];
+  };
   version: number;
   baseVersion: number;
   kind: string;
@@ -65,6 +75,8 @@ export interface FidelityRow {
   identityPreserved: boolean | null;
 }
 export interface FidelityReport {
+  format?: string;
+  gitSHA?: string;
   tripId: string;
   currentVersion: number;
   rows: FidelityRow[];
@@ -75,5 +87,7 @@ export interface FidelityReport {
     stateRetentionRate: number | null;
     functionalChecksPassed: number;
     functionalChecksTotal: number;
+    structuralChecksPassed: number;
+    structuralChecksTotal: number;
   };
 }

@@ -1,0 +1,1 @@
+{"passed":true,"checks":75,"scope":"deterministic long-horizon evaluation metrics, exact paired inference, clustered drift survival, retention/candidate curves and CLI"}

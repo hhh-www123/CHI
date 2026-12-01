@@ -315,6 +315,17 @@
   color: #7d7353;
   font-size: 11px;
 }
+.evidence-coverage { display: block; white-space: nowrap; color: #665f51; }
+.fidelity-trend { display: block; width: 100%; margin: 12px 0; border: 1px solid #dbe4d0; }
+.governance-actions[hidden] { display: none; }
+[data-testid="fidelity-experiment"] select, [data-testid="fidelity-experiment"] input { max-width: 100%; }
+[data-testid="fidelity-experiment"] .field-label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+[data-testid="fidelity-experiment"] select, [data-testid="fidelity-experiment"] input[type="file"] { width: 100%; min-width: 0; box-sizing: border-box; }
+.evidence-metric { overflow-wrap: anywhere; padding: 8px; border-left: 3px solid #a49a83; }
+.evidence-failed { border-color: #b74c3a; background: #fff3ef; }
+.evidence-unverified, .governance-status.is-unverified { color: #715c30; background: #fff5df; }
+.fidelity-table { min-width: 780px; }
+.version-paths li { overflow-wrap: anywhere; }
 .candidate-requirements {
   padding: 11px 13px;
   border: 1px solid #dbe4d0;

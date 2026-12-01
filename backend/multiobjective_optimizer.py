@@ -24,6 +24,7 @@ DEFAULT_WEIGHTS = {
     'editMagnitudeEconomy': 0.06,
     'structuralFit': 0.05,
 }
+METHOD = 'constraint-first-pareto-topsis-v2-shadow'
 
 
 def _usable(value: Any) -> bool:
@@ -81,13 +82,24 @@ def optimize_candidates(candidates: list[dict], weights: dict | None = None) -> 
     if not isinstance(candidates, list):
         raise ValueError('candidates must be a list')
     if not candidates:
-        return {'ranked': [], 'objectiveKeys': [], 'excludedObjectives': list(DEFAULT_WEIGHTS)}
+        return {'method': METHOD, 'ranked': [], 'objectiveKeys': [], 'excludedObjectives': list(DEFAULT_WEIGHTS)}
     chosen = weights if weights is not None else DEFAULT_WEIGHTS
-    if not chosen or any(not _usable(v) or v <= 0 for v in chosen.values()):
+    if not isinstance(chosen, dict) or not chosen or any(not _usable(v) or v <= 0 for v in chosen.values()):
         raise ValueError('weights must be positive finite numbers <= 1')
-    eligible = [entry for entry in candidates if entry.get('eligible', True)]
+    if any(not isinstance(entry, dict) or not isinstance(entry.get('metrics'), dict) for entry in candidates):
+        raise ValueError('Every candidate needs a metrics object')
+    ids = [entry.get('id') for entry in candidates]
+    if len(set(ids)) != len(ids) or any(not isinstance(i, str) or not i for i in ids):
+        raise ValueError('Candidate IDs must be unique nonempty strings')
+    # A known hard/goal/function failure cannot trade against edit economy.
+    # This numerical helper does not establish eligibility for unknown records.
+    eligible = [entry for entry in candidates if entry.get('eligible', True) is True
+                and all(entry.get('metrics', {}).get(k) is None or entry['metrics'][k] == 1
+                        for k in ('structuralFit', 'goalCompletion', 'functionalFit'))]
+    rejected = [{'id': e['id'], 'reason': 'upstream_ineligible' if e.get('eligible', True) is not True else 'known_hard_goal_or_function_failure'}
+                for e in candidates if e not in eligible]
     if not eligible:
-        return {'ranked': [], 'objectiveKeys': [], 'excludedObjectives': list(chosen)}
+        return {'method': METHOD, 'ranked': [], 'objectiveKeys': [], 'excludedObjectives': list(chosen), 'rejected': rejected}
     for item in eligible:
         if not isinstance(item.get('metrics'), dict):
             raise ValueError('Every candidate needs metrics')
@@ -116,10 +128,13 @@ def optimize_candidates(candidates: list[dict], weights: dict | None = None) -> 
     for index, item in enumerate(rankings, 1):
         item['rank'] = index
     return {
-        'method': 'constraint-first-pareto-topsis-v1',
+        'method': METHOD,
         'ranked': rankings,
         'objectiveKeys': varying,
         'excludedObjectives': [k for k in chosen if k not in varying],
+        'excludedReasons': {k: 'constant' if k in keys else 'missing_or_invalid_measurement' for k in chosen if k not in varying},
+        'rejected': rejected,
+        'independentGoalsAvailable': all(_usable(e['metrics'].get('goalCompletion')) for e in eligible),
         'weights': {k: chosen[k]/sum(chosen[v] for v in varying) for k in varying} if varying else {},
         'note': '仅按所有候选均有可信数值且能区分候选的指标排序；缺失维度不插值。',
     }
@@ -128,29 +143,29 @@ def optimize_candidates(candidates: list[dict], weights: dict | None = None) -> 
 def rerank_results(results: list[dict], accepted: list[dict], instruction: str = '') -> dict:
     """Compatible with backend.candidate_api results/accepted shapes.
 
-    Retains old evaluation.metrics for existing frontend compatibility, but
-    stores measured research metrics separately under evaluation.advanced.
-    Old semantic/usability fields are only heuristics, NOT experimental truth.
+    Shadow only: preserves evaluation.score/method/metrics and input order.
+    No production integration is enabled. Hard eligibility is required here.
     """
     checked_by_strategy = {item['strategy']: item['checked'] for item in accepted}
     inputs = []
     for candidate in results:
-        existing = candidate.get('evaluation', {})
         checked = checked_by_strategy[candidate['strategy']]
         evidence = evaluate_fidelity(checked)
         inputs.append({'id': candidate['candidateId'], 'strategy': candidate['strategy'],
-                       'metrics': evidence['metrics'], 'eligible': True})
+                       'metrics': evidence['metrics'],
+                       'eligible': evidence['metrics']['structuralFit'] == 1 and
+                                   not evidence['paths']['unauthorized']})
     report = optimize_candidates(inputs)
     ranked = {item['id']: item for item in report['ranked']}
     for candidate, inp in zip(results, inputs):
         old = candidate.setdefault('evaluation', {})
-        rank = ranked[inp['id']]
+        rank = ranked.get(inp['id'])
         old['legacyScore'] = old.get('score')
-        old['score'] = rank['score']
-        old['method'] = report['method']
         old['advanced'] = {
-            'rank': rank['rank'], 'paretoFront': rank['front'],
-            'topsisCloseness': rank['topsis'],
+            'shadowOnly': True, 'method': report['method'],
+            'rank': rank['rank'] if rank else None, 'paretoFront': rank['front'] if rank else None,
+            'shadowScore': rank['score'] if rank else None,
+            'topsisCloseness': rank['topsis'] if rank else None,
             'measuredMetrics': inp['metrics'],
             'usedObjectives': report['objectiveKeys'],
             'excludedObjectives': report['excludedObjectives'],

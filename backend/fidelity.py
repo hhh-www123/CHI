@@ -26,7 +26,13 @@ def compute_fidelity(before, after, kind, audit):
         return {'checks': [], 'requirements': [], 'unauthorizedPaths': None,
                 'protectedLeafCount': None, 'preservedLeafCount': None, 'stateRetentionRate': None,
                 'scopeEvidence': '该历史记录没有行程快照', 'lockedStatePreserved': None, 'identityPreserved': None}
-    document = to_trip_document(after)
+    try:
+        document = to_trip_document(after)
+    except (HTTPException, ValueError, KeyError, TypeError):
+        return {'checks': [{'name': '行程结构/投影', 'passed': False}], 'requirements': [],
+                'unauthorizedPaths': None, 'protectedLeafCount': None, 'preservedLeafCount': None,
+                'stateRetentionRate': None, 'scopeEvidence': '快照无法投影，保真未验证；结构检查失败',
+                'lockedStatePreserved': None, 'identityPreserved': None}
     for name, check in (
         ('行程结构', lambda: validate_document_schema(document)),
         ('时间顺序与硬约束', lambda: validate_invariants(document, after['persistedConstraints'])),
@@ -56,6 +62,7 @@ def compute_fidelity(before, after, kind, audit):
     try:
         fields = sorted({path.rsplit('/', 1)[-1] for path in audit.get('allowedPaths', [])})
         replay = validate_patch(before, audit['selectedComponentIds'], audit['patch'], fields)
+        valid_allowed = set(replay['effectiveScope']['allowedPaths']) & set(audit.get('allowedPaths', []))
         expected = payload_snapshot(before)
         expected.update(deepcopy(replay['payload']))
         actual = payload_snapshot(after)
@@ -70,9 +77,25 @@ def compute_fidelity(before, after, kind, audit):
             index = next(i for i, stop in enumerate(stops) if stop['id'] == binding['stopId'])
             for field in fields:
                 path = '/entities/activities/' + binding['entityId'] + '/' + field
-                if path in audit.get('allowedPaths', []):
+                if path in valid_allowed:
                     permitted.add(f"/tripState/days/{binding['dayKey']}/stops/{index}/{field}")
         permitted.update(change['path'] for change in _difference(payload_snapshot(before), expected))
+        # Keep direct grants separate from exact replay-derived values. Never
+        # trust a candidate's claimed derivedChangedPaths as a blanket exemption.
+        direct_permitted = set()
+        for binding in registry.values():
+            if binding['kind'] == 'ActivityCard':
+                stops = before['tripState']['days'][binding['dayKey']]['stops']
+                index = next(i for i, stop in enumerate(stops) if stop['id'] == binding['stopId'])
+                for field in fields:
+                    if '/entities/activities/' + binding['entityId'] + '/' + field in valid_allowed:
+                        direct_permitted.add(f"/tripState/days/{binding['dayKey']}/stops/{index}/{field}")
+        from .fidelity_metrics import changed_leaf_paths, flatten_leaves
+        expected_leaves = flatten_leaves(expected)
+        derived_values = {p: expected_leaves.get(p, {'absent': True})
+                          for p in changed_leaf_paths(payload_snapshot(before), expected) if p not in direct_permitted}
+        result['verifiedAuthorization'] = {'directPaths': sorted(direct_permitted), 'derivedValues': derived_values,
+                                          'source': 'saved_selection_fields_and_guard_replay'}
         old_leaves, new_leaves = leaf_values(payload_snapshot(before)), leaf_values(actual)
         protected = [path for path in old_leaves.keys() | new_leaves.keys()
                      if not any(path == allowed or path.startswith(allowed + '/') for allowed in permitted)]
